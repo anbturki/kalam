@@ -1,0 +1,49 @@
+---
+title: MCP
+description: Connect Claude or another MCP client to the Kalam you run.
+---
+
+Kalam includes an MCP server. It runs on your own computer or server, next to the web app. There is no public Kalam server to connect to, so every address below is yours.
+
+## On the same computer
+
+`kalam setup` prints this command with your port:
+
+```bash
+claude mcp add --transport http kalam http://127.0.0.1:3553/mcp
+```
+
+For a client that uses a configuration file:
+
+```json
+{
+  "mcpServers": {
+    "kalam": { "type": "http", "url": "http://127.0.0.1:3553/mcp" }
+  }
+}
+```
+
+A client that starts servers itself can run `kalam mcp`, which speaks over standard input and output.
+
+## From another device
+
+The web app serves the MCP server at `/mcp` on the same host name. With `kalam.example.com` as your own host name and the shared password on:
+
+```bash
+claude mcp add --transport http kalam https://kalam.example.com/mcp \
+  --header "Authorization: Bearer YOUR_PASSWORD"
+```
+
+The password is `KALAM_ACCESS_PASSWORD` in your settings file. Clients that cannot send a header need a proxy that signs people in, such as [Cloudflare Access](./deploy-cloudflare.mdx).
+
+## What it can do
+
+| Tools | Examples |
+| --- | --- |
+| Search | `search_transcripts`, `similar_passages`, `get_transcript` |
+| Words | `find_words`, `cover`, `latin_terms` |
+| Speech | `speaking_pace`, `list_speakers`, `script_vs_recording` |
+| Glossary | `list_terms`, `save_term`, `delete_term` |
+| Series plans | `list_series`, `get_series`, `add_episode`, `import_plan_markdown` |
+
+Some tools change or delete plans and glossary terms. Your client decides whether to ask you first.

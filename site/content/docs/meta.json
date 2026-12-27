@@ -1,0 +1,22 @@
+{
+  "pages": [
+    "index",
+    "get-started",
+    "configuration",
+    "---Use---",
+    "add-recordings",
+    "search",
+    "translate",
+    "workflows",
+    "plan-and-record",
+    "mcp",
+    "command-line",
+    "---Run---",
+    "self-host",
+    "deploy-cloudflare",
+    "cloudflare-workflows",
+    "security",
+    "---Change---",
+    "development"
+  ]
+}

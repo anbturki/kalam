@@ -1,0 +1,27 @@
+---
+title: Translate
+description: Turn English into spoken Egyptian Arabic that sounds like you.
+---
+
+Open **Translate**, paste English text and choose where the Arabic will go. The choice sets the direction marks for a document, a teleprompter, a code repository or a chat.
+
+```bash
+kalam translate script.md --destination teleprompter
+```
+
+The model follows a style guide, your approved examples and your glossary. When it is unsure of a word, it looks it up in your own recordings.
+
+Click any word in the result to see other ways to say it, or type your own. Kalam keeps a log of your changes and a history of translations.
+
+## Teach it your wording
+
+These files are in `~/.kalam/content`. Edit them, then run `kalam stop` and `kalam start`.
+
+| File | What it holds |
+| --- | --- |
+| `prompts/rules.md` | The style guide |
+| `prompts/examples.md` | Translations you approved |
+| `data/glossary.json` | Terms with a fixed translation |
+| `data/spelling.json` | Spellings to replace |
+
+Setup never overwrites a file you changed there. The language model is `KALAM_LLM_MODEL`.

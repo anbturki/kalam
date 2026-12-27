@@ -1,0 +1,51 @@
+:root {
+  --caption: #ffd43b;
+  --caption-ink: #10333b;
+  --screen: #164b55;
+  --screen-text: #dcebea;
+  --screen-quiet: #a3c4c5;
+  --screen-line: #2f6670;
+}
+
+.dark {
+  --screen: #15424b;
+  --screen-line: #2b5e68;
+}
+
+@theme {
+  --color-fd-background: #f0f6f6;
+  --color-fd-foreground: #10333b;
+  --color-fd-muted: #e1eded;
+  --color-fd-muted-foreground: #42646b;
+  --color-fd-popover: #fafdfd;
+  --color-fd-popover-foreground: #10333b;
+  --color-fd-card: #e4efef;
+  --color-fd-card-foreground: #10333b;
+  --color-fd-border: #10333b26;
+  --color-fd-primary: #0a6472;
+  --color-fd-primary-foreground: #ffffff;
+  --color-fd-secondary: #dbe9e9;
+  --color-fd-secondary-foreground: #10333b;
+  --color-fd-accent: #cfe3e3;
+  --color-fd-accent-foreground: #10333b;
+  --color-fd-ring: #0a6472;
+}
+
+.dark {
+  --color-fd-background: #0d2930;
+  --color-fd-foreground: #e3efee;
+  --color-fd-muted: #15383f;
+  --color-fd-muted-foreground: #a3c0c1;
+  --color-fd-popover: #12333a;
+  --color-fd-popover-foreground: #e3efee;
+  --color-fd-card: #12343b;
+  --color-fd-card-foreground: #e3efee;
+  --color-fd-border: #e3efee26;
+  --color-fd-primary: #ffd43b;
+  --color-fd-primary-foreground: #10333b;
+  --color-fd-secondary: #184047;
+  --color-fd-secondary-foreground: #e3efee;
+  --color-fd-accent: #1d4951;
+  --color-fd-accent-foreground: #ffffff;
+  --color-fd-ring: #ffd43b;
+}

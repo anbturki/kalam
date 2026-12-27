@@ -1,0 +1,23 @@
+{
+  "name": "edge-cf",
+  "module": "src/index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261024.1",
+    "@types/bun": "latest",
+    "wrangler": "^4.152.0"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "dependencies": {
+    "@cloudflare/containers": "^0.3.7",
+    "jose": "^6.2.13"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc --noEmit -p scripts && tsc --noEmit -p tests",
+    "test": "bun test",
+    "deploy": "bun scripts/deploy.ts"
+  }
+}

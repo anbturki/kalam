@@ -1,0 +1,16 @@
+.venv
+.env
+.git
+.github
+content
+data
+docs
+edge-cf
+workflows-cf
+ui
+infra
+site
+tests
+**/__pycache__
+.pytest_cache
+.ruff_cache

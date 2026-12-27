@@ -1,0 +1,14 @@
+x-build: &build
+  image: kalam-api:dev
+  build: .
+
+services:
+  migrate: *build
+  api:
+    <<: *build
+    volumes:
+      - ${KALAM_CONTENT_DIR:-./src/kalam/resources/content}:/app/content:ro
+  mcp: *build
+  ui:
+    image: kalam-ui:dev
+    build: ./ui

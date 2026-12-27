@@ -1,0 +1,56 @@
+---
+title: Self-host
+description: Run Kalam on a server, choose the host name, and reach it from other devices.
+---
+
+Run `kalam setup` on the server. To the question **Open it from**, choose one of these.
+
+| Answer | Listens on | Protection |
+| --- | --- | --- |
+| This computer only | 127.0.0.1 | None |
+| Through an HTTPS proxy or tunnel | 127.0.0.1 | A shared password, or your proxy's own sign-in |
+| Directly on my network | Every network | A shared password, without encryption |
+
+Kalam refuses to start with another host name or an open port and no protection. See [Security](./security.mdx).
+
+## One host name
+
+You give one host name, `KALAM_PUBLIC_HOST`. Everything is served on it:
+
+| Path | What answers |
+| --- | --- |
+| `/` | The web app |
+| `/backend/` | The API |
+| `/mcp` | The MCP server |
+
+Point your proxy or tunnel at the web app's port. It must pass the original `Host` header. With Caddy:
+
+```text
+kalam.example.com {
+	reverse_proxy 127.0.0.1:3550
+}
+```
+
+To use another host name later, run `kalam setup` again, or change `KALAM_PUBLIC_HOST` and run `kalam start`. Then update your proxy, DNS, and the address in your MCP clients. No other place holds the name.
+
+## Your own Postgres
+
+Choose **Use my own Postgres** and paste the address. It needs Postgres 14 or newer with [pgvector](https://github.com/pgvector/pgvector) available. Setup checks this, and refuses a database that already belongs to another application. With `kalam setup --yes`, an exported `DATABASE_URL` is used only together with `KALAM_DATABASE=external`. [Neon](https://neon.com) works, and `infra/terraform/neon` in the repository creates a project there.
+
+## Back up
+
+With Postgres in Docker, using your names if you changed them:
+
+```bash
+docker exec kalam-postgres-1 pg_dump -U kalam -d kalam > kalam.sql
+```
+
+Also keep `~/.kalam`. It holds your settings and content files.
+
+## Two copies on one computer
+
+Give each its own folder, name and ports:
+
+```bash
+KALAM_HOME=~/.kalam-two kalam setup
+```

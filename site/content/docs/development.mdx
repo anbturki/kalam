@@ -1,0 +1,80 @@
+---
+title: Development
+description: Run Kalam from a clone, change it, test it, and send the change back.
+---
+
+You need uv, [Bun](https://bun.sh) 1.4.2 or newer, Docker and ffmpeg.
+
+```bash
+git clone https://github.com/anbturki/kalam
+cd kalam
+uv run kalam setup
+```
+
+In a clone, setup writes `.env` there and builds the images from your code. To work on the code without rebuilding, stop the `api` and `ui` containers and run them yourself:
+
+```bash
+uv run kalam api
+cd ui && bun install && bun run dev
+```
+
+## Where things are
+
+| Folder | What it is |
+| --- | --- |
+| `src/kalam/domain`, `application` | The rules and use cases, without libraries for storage or HTTP |
+| `src/kalam/adapters` | Postgres, Workers AI, YouTube, HTTP and MCP |
+| `src/kalam/setup` | The wizard. `settings.py` lists every setting |
+| `ui` | The web app, in Next.js |
+| `edge-cf`, `workflows-cf`, `infra` | The optional Cloudflare deployment |
+| `site` | This website |
+
+## Check a change
+
+```bash
+uv run ruff check
+DATABASE_URL=postgresql://... uv run pytest
+cd ui && bun run lint && bun run build
+```
+
+Tests that need a database are skipped without `DATABASE_URL`. Use an empty one with pgvector, never your library.
+
+`cd ui && bun run e2e` drives the running web app in your installed Chrome. It uses your Cloudflare account and removes what it adds.
+
+## Change the database
+
+Edit `src/kalam/adapters/postgres/tables.py`, then let Alembic write the migration:
+
+```bash
+uv run alembic revision --autogenerate -m "what changed"
+```
+
+## Change a setting
+
+Edit `src/kalam/setup/settings.py`, then write the generated files again:
+
+```bash
+uv run kalam settings --format env > .env.example
+uv run kalam settings --format markdown > site/content/generated/settings.md
+```
+
+## Update the teleprompter
+
+`ui/vendor` holds one packed release of [Sabbura](https://github.com/anbturki/sabbura)'s teleprompter. To replace it, put the new file there, delete the old one, and run:
+
+```bash
+cd ui
+bun remove sabbura-teleprompter
+bun add ./vendor/sabbura-teleprompter-VERSION.tgz
+bun run lint && bun run build
+```
+
+If the new file has the same name, run the same commands: they also refresh its checksum in `bun.lock`.
+
+## Publish the website from a fork
+
+The `docs` workflow always builds the site. It deploys only when the repository variable `CLOUDFLARE_ACCOUNT_ID` is set, with the secret `CLOUDFLARE_API_TOKEN` in the environment `docs-site`. Change the address in `site/wrangler.jsonc` and `docs.yml` first.
+
+## Send it back
+
+Open an issue before a large change. Never include transcripts of other people's recordings.

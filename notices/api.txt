@@ -1,0 +1,22 @@
+THIRD-PARTY NOTICES: kalam-api image
+
+Kalam itself is under the MIT licence, in /app/LICENSE. This image also carries software by other
+people under their own licences. These parts are copyleft:
+
+  ffmpeg, with x264    GPL-2.0-or-later. From Debian, unchanged. Run as a separate program.
+  mutagen              GPL-2.0-or-later. Installed with yt-dlp, which runs as a separate program.
+  psycopg              LGPL-3.0-only. An ordinary Python package you can replace.
+  certifi              MPL-2.0.
+
+questionary (MIT) ships no licence file: Copyright 2020 Tom Bocklisch and contributors. Same terms as /app/LICENSE.
+
+Source code
+  Debian packages: https://sources.debian.org, or "apt-get source PACKAGE" for the version that
+  "dpkg -l" shows in this image. Older versions: https://snapshot.debian.org
+  Python packages: https://pypi.org/project/NAME/VERSION/#files, for the versions listed below.
+
+Licence texts
+  Debian packages: /usr/share/doc/PACKAGE/copyright and /usr/share/common-licenses
+  Python: /usr/local/lib/python3.12/LICENSE.txt
+  Python packages: below
+

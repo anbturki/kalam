@@ -1,0 +1,38 @@
+---
+title: Search
+description: Ask by meaning, choose a mode, and jump to the moment.
+---
+
+Type a question the way you would ask a person. Each result shows the passage, the recording and the time. A result from YouTube opens the video at that second. **Similar** finds other passages close to that one.
+
+```bash
+kalam search "how do I start a hard task"
+kalam similar VIDEO_ID 33
+```
+
+## Modes
+
+| Mode | How it works | Use it for |
+| --- | --- | --- |
+| `hybrid` | Meaning, plus matching words for questions in Arabic script. The default | Most questions |
+| `vector` | Meaning only | An Arabic question whose answer is in an English recording |
+| `keyword` | Matching words only | A name or an exact term |
+
+An English question finds Arabic passages in every mode that uses meaning. In `hybrid`, an Arabic question leans towards Arabic passages, because the words match too.
+
+## Models
+
+Kalam can use `bge-m3`, the default, or `qwen3-0.6b`. To compare them on your own recordings, write a file with one question per line and score it:
+
+```json
+{"id": "q1", "kind": "paraphrase_en", "query": "how to start a hard task", "video_id": "VIDEO_ID", "start": 23, "end": 39}
+```
+
+```bash
+kalam eval --queries my-questions.jsonl --mode hybrid --model bge-m3
+kalam eval --queries my-questions.jsonl --mode hybrid --model qwen3-0.6b
+```
+
+`kind` is `paraphrase_en`, `egyptian` or `tech_term`, and `start` and `end` are seconds. A score of 1 means the right passage always came first. Without `--queries`, `kalam eval` uses 24 questions about the four sample talks, so load the samples first.
+
+Vectors of one model do not work with the other. After changing `KALAM_EMBED_MODEL`, run `kalam embed`.

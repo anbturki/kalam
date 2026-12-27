@@ -1,0 +1,25 @@
+---
+title: Introduction
+description: What Kalam is, what it is made of, and who it is for.
+---
+
+Kalam (كلام, "speech") searches recordings by what was said. It takes captions or audio, splits them into short passages, turns each passage into a vector, and finds the ones closest to your question. Every result has the time it was said.
+
+It was built for Arabic and English together, including spoken Egyptian Arabic.
+
+## It is code you run
+
+Kalam is an open source project under the MIT licence, not a hosted service. You install it on your own computer or server, with your own Cloudflare account for the models. This website only documents it.
+
+## The parts
+
+| Part | What it does |
+| --- | --- |
+| Web app | Search, library, imports, translation, workflows, series plans and a teleprompter |
+| API | Everything the web app does, over HTTP |
+| MCP server | Gives AI assistants search and plan tools |
+| Command line | The same features in a terminal, and `kalam setup` |
+| Postgres with pgvector | Holds transcripts, vectors and plans |
+| Cloudflare Workers AI | Runs the embedding, speech to text and language models |
+
+Start with [Get started](./get-started.mdx).

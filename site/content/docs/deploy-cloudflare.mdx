@@ -1,0 +1,71 @@
+---
+title: Deploy on Cloudflare
+description: Run the web app, API and MCP server in Cloudflare Containers behind Cloudflare Access.
+---
+
+This is an advanced alternative to a server with Docker. You need a clone, Terraform, Bun, Docker, a domain on Cloudflare, a Workers paid plan and an external Postgres.
+
+One Worker, `edge-cf`, receives every request for your host name. It checks the Access sign-in again, then routes by path: `/mcp` to the MCP server, `/backend/` to the API, and the rest to the web app.
+
+<Callout type="warn">
+Check what each `terraform plan` will create before you apply it. Terraform keeps tokens in its local state files. Git ignores them; keep them private.
+</Callout>
+
+## 1. Tokens and the host name
+
+Choose your own host name. It is asked once here and once in `.env`, and the deploy script stops if they differ.
+
+```bash
+export TF_VAR_cloudflare_account_id=ACCOUNT_ID
+export TF_VAR_zone=example.com
+export TF_VAR_hostname=kalam.example.com
+cd infra/terraform/bootstrap
+terraform init
+TF_VAR_cloudflare_root_token=TOKEN_THAT_CREATES_TOKENS terraform apply
+```
+
+## 2. Settings
+
+Run `uv run kalam setup --no-start` in the clone. Use your own Postgres, choose **Through an HTTPS proxy or tunnel**, enter the same host name, and choose **My proxy already signs people in**.
+
+## 3. Who may sign in
+
+```bash
+cd infra/terraform/access
+terraform init
+TF_VAR_cloudflare_access_token="$(terraform -chdir=../bootstrap output -raw access_deploy_token)" \
+TF_VAR_allowed_emails='["you@example.com"]' terraform apply
+```
+
+One Access application covers the whole host name. People see a login page. MCP clients that support OAuth are sent to the same login from `/mcp`, and Cloudflare answers the `/.well-known` addresses they need.
+
+## 4. Deploy
+
+```bash
+cd edge-cf
+bun install
+bun run deploy --dry-run
+bun run deploy
+```
+
+## Connect an MCP client
+
+A client with OAuth, such as claude.ai, only needs `https://YOUR_HOST/mcp`. For a client that sends headers, use the service token. It works on `/mcp` and nowhere else:
+
+```bash
+claude mcp add --transport http kalam "$(terraform -chdir=infra/terraform/access output -raw mcp_url)" \
+  --header "CF-Access-Client-Id: $(terraform -chdir=infra/terraform/access output -raw client_id)" \
+  --header "CF-Access-Client-Secret: $(terraform -chdir=infra/terraform/access output -raw client_secret)"
+```
+
+## Change the host name
+
+1. Change `TF_VAR_hostname`, and `TF_VAR_zone` if the domain changes. Apply `bootstrap`, then `access`.
+2. Change `KALAM_PUBLIC_HOST` in `.env`.
+3. Run `bun run deploy`.
+4. Update the address in your MCP clients.
+
+## Limits
+
+- One container of each kind runs. The first request after a quiet period waits for it to start.
+- A job in the API stops if its container restarts, and resumes when it starts again. [Cloudflare Workflows](./cloudflare-workflows.mdx) avoids that.

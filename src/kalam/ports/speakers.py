@@ -1,0 +1,13 @@
+from typing import Protocol
+
+from kalam.domain.speakers import Turn
+
+
+class SpeakerStore(Protocol):
+    def marked_videos(self) -> list[str]: ...
+
+    def replace_turns(self, video_id: str, turns: list[Turn]) -> None: ...
+
+    def set_names(self, video_id: str, names: dict[str, str]) -> int: ...
+
+    def turns(self, video_id: str) -> list[Turn]: ...

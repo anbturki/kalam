@@ -1,0 +1,32 @@
+---
+title: Cloudflare Workflows
+description: Optional. Run long jobs in your Cloudflare account so they survive a restart.
+---
+
+Without this, long jobs run inside the API. That is fine for most people. With it, embedding, workflows and transcription run as Cloudflare Workflows.
+
+It needs an external Postgres, because Cloudflare cannot reach a database on your computer. Transcription also needs an R2 bucket.
+
+## Deploy the Worker
+
+Follow step 1 of [Deploy on Cloudflare](./deploy-cloudflare.mdx) in a clone. It also creates the tokens and the bucket. Then:
+
+```bash
+cd workflows-cf && bun install && bun run build
+cd ../infra/terraform/workflows
+terraform init
+export TF_VAR_cloudflare_account_id=ACCOUNT_ID
+export TF_VAR_cloudflare_deploy_token="$(terraform -chdir=../bootstrap output -raw workflows_deploy_token)"
+export TF_VAR_database_url="postgresql://..."
+terraform apply
+```
+
+If `infra/terraform/neon` created your database, leave `TF_VAR_database_url` out.
+
+## Turn it on
+
+Run `kalam setup` and answer yes to the Workflows question. It asks for a token with **Account, Workers Scripts, Edit**, and checks that each Workflow exists. The names are `kalam-embed`, `kalam-run` and `kalam-transcribe`, unless you changed `workflow_prefix`.
+
+For transcription it asks for the bucket and its keys, then writes and deletes one small object to test them. Recordings are cut into two-minute parts, kept in the bucket while they are read, and deleted after.
+
+To turn it off, run setup again and answer no.

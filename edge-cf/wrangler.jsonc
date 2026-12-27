@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kalam-edge",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "observability": { "enabled": true },
+  "containers": [
+    { "class_name": "ApiContainer", "image": "../Dockerfile", "image_build_context": "..", "instance_type": "standard-1", "max_instances": 1 },
+    { "class_name": "McpContainer", "image": "../Dockerfile", "image_build_context": "..", "instance_type": "standard-1", "max_instances": 1 },
+    { "class_name": "UiContainer", "image": "../ui/Dockerfile", "image_build_context": "../ui", "instance_type": "basic", "max_instances": 1 }
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "API", "class_name": "ApiContainer" },
+      { "name": "MCP", "class_name": "McpContainer" },
+      { "name": "UI", "class_name": "UiContainer" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ApiContainer", "McpContainer", "UiContainer"] }]
+}

@@ -1,0 +1,59 @@
+{
+ "name": "social-post",
+ "title": "Turn a passage into a post",
+ "description": "Finds what a passage says, writes a short post from it, then checks which of its words your own videos use.",
+ "inputs": [
+  {
+   "name": "passage",
+   "label": "Passage from a transcript",
+   "type": "text"
+  },
+  {
+   "name": "language",
+   "label": "Write the post in",
+   "type": "choice",
+   "options": [
+    "Egyptian Arabic",
+    "English"
+   ],
+   "default": "Egyptian Arabic"
+  },
+  {
+   "name": "destination",
+   "label": "Where it goes",
+   "type": "choice",
+   "options": [
+    "chat",
+    "doc"
+   ],
+   "default": "chat"
+  }
+ ],
+ "steps": [
+  {
+   "id": "points",
+   "kind": "llm",
+   "temperature": 0,
+   "max_tokens": 3000,
+   "prompt": "List the ideas in this passage, one per line, in its own language. Add nothing.\n\n{{passage}}"
+  },
+  {
+   "id": "draft",
+   "kind": "llm",
+   "max_tokens": 3000,
+   "prompt": "Write a post of at most three short sentences in {{language}} that says these ideas plainly. No hashtags, no emoji, only the post.\n\n{{points}}"
+  },
+  {
+   "id": "seen",
+   "kind": "corpus_cover",
+   "text": "draft"
+  },
+  {
+   "id": "post",
+   "kind": "direction",
+   "text": "draft",
+   "destination": "destination"
+  }
+ ],
+ "result": "post"
+}

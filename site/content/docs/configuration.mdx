@@ -1,0 +1,10 @@
+---
+title: Configuration
+description: Every setting, its default, and whether you need it.
+---
+
+`kalam setup` writes these to `~/.kalam/.env`, readable only by you. Change them by running it again, or edit the file and run `kalam start`. Lines you add yourself are kept.
+
+An environment variable with the same name wins over the file for commands you run in a terminal. `KALAM_HOME` moves the whole `~/.kalam` folder. It must be new, empty, or made by Kalam before: setup marks its folder with `.kalam-home.json` and refuses any other, and symbolic links. In a clone of the repository the file is `.env` in the clone.
+
+<include>../generated/settings.md</include>

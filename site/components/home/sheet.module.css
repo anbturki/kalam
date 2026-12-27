@@ -1,0 +1,146 @@
+.sheet {
+  background: var(--screen);
+  color: var(--screen-text);
+  border-radius: 20px;
+  padding: clamp(1rem, 3vw, 2.25rem);
+}
+
+.questions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  & button {
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    background: var(--screen-line);
+    color: var(--screen-text);
+    font-size: 0.95rem;
+    text-align: start;
+    cursor: pointer;
+    transition: background-color 150ms;
+  }
+
+  & button:hover {
+    background: #3d7680;
+  }
+
+  & button[aria-pressed='true'] {
+    background: var(--caption);
+    color: var(--caption-ink);
+  }
+
+  & button:focus-visible {
+    outline-color: #ffffff;
+  }
+}
+
+.talks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 2rem;
+}
+
+.talk {
+  min-width: 0;
+
+  & h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  & li {
+    display: grid;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 0.3rem;
+  }
+}
+
+/* The two talks meet at their time codes, in the middle of the page. */
+.talk[data-side='start'] {
+  border-inline-end: 1px solid var(--screen-line);
+  padding-inline-end: 1rem;
+
+  & li {
+    grid-template-columns: 1fr 2.5rem;
+  }
+
+  & .time {
+    order: 2;
+    text-align: end;
+  }
+}
+
+.talk[data-side='end'] {
+  padding-inline-start: 1rem;
+
+  & li {
+    grid-template-columns: 2.5rem 1fr;
+  }
+}
+
+.time {
+  color: var(--screen-quiet);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.words {
+  font-weight: 350;
+  line-height: 1.7;
+
+  & mark {
+    border-radius: 4px;
+    padding: 0.2em 0.45em;
+    margin-inline: -0.45em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    background: var(--caption);
+    color: var(--caption-ink);
+    animation: caption 300ms ease-out;
+  }
+}
+
+.talk li[data-found='true'] .time {
+  color: var(--caption);
+}
+
+@keyframes caption {
+  from {
+    background: transparent;
+    color: var(--screen-text);
+  }
+}
+
+.note {
+  margin-top: 1.5rem;
+  color: var(--screen-quiet);
+  font-size: 0.875rem;
+}
+
+@media (width < 56rem) {
+  .talks {
+    grid-template-columns: 1fr;
+    margin-top: 1.25rem;
+  }
+
+  .talk[data-answers='false'] {
+    display: none;
+  }
+
+  .talk[data-side] {
+    border: 0;
+    padding: 0;
+
+    & li {
+      grid-template-columns: 2.25rem 1fr;
+    }
+
+    & .time {
+      order: 0;
+      text-align: start;
+    }
+  }
+}

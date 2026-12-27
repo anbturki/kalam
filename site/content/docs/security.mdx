@@ -1,0 +1,47 @@
+---
+title: Security
+description: What protects your library, what leaves your computer, and what Kalam does not do.
+---
+
+## Who can reach it
+
+Kalam has no user accounts. By default it listens on this computer only and asks for nothing.
+
+| `KALAM_PROTECTION` | Meaning |
+| --- | --- |
+| `none` | This computer only. Kalam does not start with another host name or an open port |
+| `password` | One shared password for the web app, the API and the MCP server |
+| `proxy` | Kalam asks for nothing and trusts your proxy to sign people in on every path |
+
+Being behind a proxy on the same computer does not count as private. As soon as another host name is allowed, `none` is refused. With `none`, requests that a proxy or tunnel marks as coming from a public address are refused too.
+
+Kalam can only see a proxy that adds such a mark (`X-Forwarded-For`, `Forwarded`, `X-Real-IP` or a Cloudflare header). A proxy or tunnel that adds none and sends the name `localhost` looks like you. Never point one at Kalam while the protection is `none`.
+
+The shared password is sent with every request. Use HTTPS outside your own computer. It has no limit on wrong attempts, so let setup generate it. Everyone who has it can read, change and delete everything. With `proxy`, anyone who can reach the port directly gets in, so keep the port on `127.0.0.1`.
+
+## Other websites
+
+A page on another website cannot use your browser to reach Kalam. Requests with an unknown host name or origin, and requests your browser marks as sent by another site, are refused. So are requests from other apps on this computer, which share the name localhost but have another port. No page can show Kalam in a frame.
+
+## What leaves your computer
+
+| Data | Goes to |
+| --- | --- |
+| Passages and questions, to make vectors | Cloudflare Workers AI |
+| Audio you ask to transcribe | Cloudflare Workers AI, and your R2 bucket if you use Workflows |
+| Text you translate or run through a workflow | Cloudflare Workers AI |
+| Links you add | YouTube, asked by the API |
+| The ids of the YouTube videos you look at, for their pictures | YouTube, asked by your browser |
+| Nothing but the visit itself, when you open the API reference at `/docs` | jsDelivr and FastAPI's site, which host its page |
+
+Fonts come from Kalam itself. A file you upload is deleted after its import, also when the import fails; its transcript stays.
+
+Transcripts, vectors and plans stay in your Postgres. Kalam sends no usage data to its authors.
+
+## Secrets
+
+Settings are in one file that only your user can read. Setup hides what you type and never prints a saved secret. Containers get secrets as environment variables, so anyone who controls Docker on that computer can read them.
+
+## Report a problem
+
+Use **Report a vulnerability** on the [Security tab](https://github.com/anbturki/kalam/security) of the repository. Please do not open a public issue.

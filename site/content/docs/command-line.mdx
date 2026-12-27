@@ -1,0 +1,32 @@
+---
+title: Command line
+description: Every command, grouped by what you want to do.
+---
+
+Run `kalam COMMAND --help` for the options. Put `--json` before a command to get one JSON event per line.
+
+| Run Kalam | |
+| --- | --- |
+| `setup`, `doctor`, `settings` | Choose, check and list the settings |
+| `start`, `stop`, `uninstall` | Control the containers |
+| `api`, `mcp`, `migrate` | Run one part without Docker |
+
+| Build the library | |
+| --- | --- |
+| `sync URL...` | Add, index and embed in one go |
+| `add URL...` | Fetch captions only |
+| `import FILE...` | Import captions or recordings |
+| `index`, `embed` | Make new transcripts searchable |
+| `videos`, `count` | List what is there |
+| `remove VIDEO_ID` | Delete one video |
+| `export VIDEO_ID --format md` | Print a transcript, as `md` or `srt` |
+
+| Use it | |
+| --- | --- |
+| `search "question"` | Find passages by meaning |
+| `similar VIDEO_ID SECOND` | Find passages like that moment |
+| `find`, `cover`, `latin` | Look up words in the library |
+| `translate FILE` | English into spoken Egyptian |
+| `workflow list`, `show`, `run` | Work with workflows |
+| `plan list`, `import` | Work with series plans |
+| `eval` | Score search on 24 questions about the sample talks, or on your own file with `--queries` |

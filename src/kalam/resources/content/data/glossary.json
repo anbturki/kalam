@@ -1,0 +1,145 @@
+[
+ {
+  "term": "cloud computing",
+  "aliases": [],
+  "say": "الكلاود",
+  "sense": "first mention only: «الكلاود، أو cloud computing»; after that «الكلاود»"
+ },
+ {
+  "term": "developers",
+  "say": "المبرمجين"
+ },
+ {
+  "term": "IT department",
+  "aliases": [
+   "IT departments"
+  ],
+  "say": "تيم الـ IT"
+ },
+ {
+  "term": "server",
+  "aliases": [
+   "servers"
+  ],
+  "say": "سيرفر"
+ },
+ {
+  "term": "procurement",
+  "say": "يجيبوا (سيرفرات)"
+ },
+ {
+  "term": "maintenance",
+  "say": "صيانة"
+ },
+ {
+  "term": "capacity planning",
+  "say": "يحسبوا هيحتاجوا قد إيه"
+ },
+ {
+  "term": "control",
+  "say": "التحكم"
+ },
+ {
+  "term": "flexibility",
+  "say": "المرونة"
+ },
+ {
+  "term": "confidence level",
+  "say": "confidence level"
+ },
+ {
+  "term": "threshold",
+  "say": "حد للقرار، أو threshold",
+  "sense": "first use only"
+ },
+ {
+  "term": "guardrail",
+  "aliases": [
+   "guardrails"
+  ],
+  "say": "حارس، أو Guardrail",
+  "sense": "first use only"
+ },
+ {
+  "term": "on-premises",
+  "aliases": [
+   "on-premise",
+   "on premises",
+   "on-prem",
+   "on prem"
+  ],
+  "say": "على سيرفرات الشركة نفسها",
+  "sense": "running on the company's own hardware. Never «على الموقع» or «في الموقع»: in Egyptian that means a website"
+ },
+ {
+  "term": "time-to-market",
+  "aliases": [
+   "time to market"
+  ],
+  "say": "الوقت اللي بياخده المنتج لحد ما ينزل السوق",
+  "sense": "how long until the product reaches customers; «ميزة السوق» means nothing"
+ },
+ {
+  "term": "QA environment",
+  "aliases": [
+   "quality assurance (QA) environment",
+   "quality assurance environment"
+  ],
+  "say": "بيئة اختبار (QA)",
+  "sense": "a copy of production used to test before release"
+ },
+ {
+  "term": "data center",
+  "aliases": [
+   "data centers",
+   "data centre"
+  ],
+  "say": "داتا سنتر"
+ },
+ {
+  "term": "load balancer",
+  "say": "load balancer، يعني موزّع الطلبات",
+  "sense": "first use; spreads incoming requests over several servers"
+ },
+ {
+  "term": "hardware",
+  "say": "هاردوير"
+ },
+ {
+  "term": "workload",
+  "aliases": [
+   "workloads"
+  ],
+  "say": "الشغل",
+  "sense": "not «الأحمال»"
+ },
+ {
+  "term": "infrastructure department",
+  "aliases": [
+   "infrastructure departments",
+   "infrastructure team"
+  ],
+  "say": "فرق صيانة",
+  "sense": "the people who look after the servers; not «أقسام البنية التحتية»"
+ },
+ {
+  "term": "compute",
+  "say": "الحوسبة"
+ },
+ {
+  "term": "storage",
+  "say": "التخزين"
+ },
+ {
+  "term": "networking equipment",
+  "say": "معدات الشبكة"
+ },
+ {
+  "term": "costly",
+  "aliases": [
+   "expensive"
+  ],
+  "say": "تكاليف عالية / غالي",
+  "sense": "say it as a cost («وده أدى لتكاليف عالية»), not «عمليات مكلفة»"
+ }
+]

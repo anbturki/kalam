@@ -1,0 +1,7 @@
+name: kalam
+
+include:
+  - path:
+      - src/kalam/resources/compose.yaml
+      - compose.build.yaml
+    project_directory: .

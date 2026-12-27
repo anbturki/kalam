@@ -1,0 +1,38 @@
+---
+title: Add recordings
+description: Bring in YouTube videos, caption files, or audio and video of your own.
+---
+
+## In the web app
+
+Open **Add videos**. Paste links, one per line, or switch to **Files**. **Sync** fetches, indexes and embeds in one go, and shows progress as it works.
+
+## In a terminal
+
+```bash
+kalam sync https://www.youtube.com/watch?v=VIDEO_ID
+kalam import talk.srt --title "My talk" --language en
+kalam import voice-note.m4a --language ar
+```
+
+Commands that download or cut audio need [ffmpeg](https://ffmpeg.org/download.html) on your computer. The containers have it already. `kalam doctor` tells you.
+
+## Where the words come from
+
+For a YouTube video Kalam takes the first of these it finds:
+
+1. Captions written by a person, in the spoken language.
+2. YouTube's automatic captions, in the spoken language.
+3. Whisper on Workers AI, if you turned on transcription (`--whisper`).
+
+Translated captions are never used, because they are not what was said.
+
+## When YouTube refuses
+
+YouTube sometimes answers a server or a busy address with a bot check. Private, members-only and removed videos are skipped. Five real failures in a row stop the job, and **Retry** continues where it stopped. Keep `KALAM_VIDEOS_AT_ONCE` low.
+
+Only bring in recordings you have the right to use.
+
+## Yours and reference
+
+Mark a video as your own when it is you speaking. [Translation](./translate.mdx) then trusts its wording most.

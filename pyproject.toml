@@ -1,0 +1,50 @@
+[project]
+name = "kalam"
+version = "0.1.0a1"
+description = "Search your own transcripts by meaning, in Arabic and English"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Ali Turki" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.20.0",
+    "boto3>=1.43.116",
+    "fastapi>=0.153.0",
+    "mcp>=2.3.0",
+    "numpy>=2.5.4",
+    "pgvector>=0.5.1",
+    "psycopg[binary]>=3.3.6",
+    "python-dotenv>=1.2.4",
+    "python-multipart>=0.0.32",
+    "questionary>=2.1.1",
+    "sqlalchemy>=2.1.5",
+    "yt-dlp[default,deno]>=2026.8.19",
+]
+
+[project.scripts]
+kalam = "kalam:main"
+
+[project.optional-dependencies]
+whisper = []
+embed = []
+
+[build-system]
+requires = ["uv_build>=0.9.18,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pexpect>=4.9.0",
+    "pytest>=9.1.1",
+    "ruff>=0.17.1",
+]
+
+[tool.ruff]
+line-length = 110
+extend-exclude = ["migrations"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

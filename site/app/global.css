@@ -1,0 +1,52 @@
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+@import './palette.css';
+
+@theme {
+  --font-sans: var(--font-readex), system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+html {
+  height: 100%;
+  scrollbar-gutter: stable;
+}
+
+:is(a, button, summary, [tabindex='0']):focus-visible {
+  outline: 3px solid var(--color-fd-ring);
+  outline-offset: 2px;
+}
+
+#nd-page .prose {
+  font-weight: 350;
+  line-height: 1.75;
+
+  & :is(h2, h3) {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  & :not(pre) > code {
+    border: 0;
+    background: var(--color-fd-secondary);
+  }
+
+  & table {
+    font-size: 0.9rem;
+  }
+
+  & td:first-child code {
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

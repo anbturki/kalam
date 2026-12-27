@@ -1,0 +1,26 @@
+---
+title: Workflows
+description: Chain prompts, word checks and spelling rules, and see what each step changed.
+---
+
+A workflow is a list of steps. Each step can use the output of the ones before it, written as `{{step_id}}`. Build one in **Workflows**, in the visual editor or as JSON.
+
+| Step | What it does |
+| --- | --- |
+| `llm` | Sends a prompt to a language model |
+| `corpus_find` | Shows where words occur in your library |
+| `corpus_cover` | Tells which words of a text your library has |
+| `glossary` | Lists the fixed translations that apply to a text |
+| `normalize` | Replaces spellings |
+| `direction` | Adds Arabic direction marks for a destination |
+
+A run saves every step with its output and time, and shows what changed between two steps.
+
+```bash
+kalam workflow list
+kalam workflow run social-post --input passage="..." --input language=English --input destination=chat
+```
+
+JSON files in `~/.kalam/content` are loaded at start if no workflow has that name yet. The samples include `social-post`.
+
+To run long jobs in your Cloudflare account instead of the API, see [Cloudflare Workflows](./cloudflare-workflows.mdx).

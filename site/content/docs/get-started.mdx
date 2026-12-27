@@ -1,0 +1,68 @@
+---
+title: Get started
+description: Install Kalam with one command, answer a few questions, and search the sample talks.
+---
+
+## You need
+
+- [Docker](https://docs.docker.com/get-started/get-docker/) with Compose 2.24 or newer, running.
+- [uv](https://docs.astral.sh/uv/getting-started/installation/). It downloads Kalam and a suitable Python, 3.12 or newer.
+- A Cloudflare account, its account id, and an API token.
+
+Create the token at [dash.cloudflare.com/profile/api-tokens](https://dash.cloudflare.com/profile/api-tokens): **Create Token**, **Custom token**, with these two permissions and nothing else.
+
+| Scope | Item | Access |
+| --- | --- | --- |
+| Account | Workers AI | Read |
+| Account | Workers AI | Edit |
+
+## Install
+
+```bash
+uvx --from git+https://github.com/anbturki/kalam kalam setup
+```
+
+Setup asks about your Cloudflare account, the models, the database, who can reach Kalam, the ports, and whether to load the samples. It checks each credential against the real service. Nothing is saved until the last question, so <kbd>Ctrl</kbd>+<kbd>C</kbd> always leaves things as they were.
+
+At the end Kalam is running at [localhost:3550](http://localhost:3550). If a port is taken, setup proposes the next free one.
+
+To have a shorter `kalam` command in every terminal:
+
+```bash
+uv tool install git+https://github.com/anbturki/kalam
+```
+
+The rest of these docs write `kalam`. Without the tool install, put `uvx --from git+https://github.com/anbturki/kalam` in front.
+
+## Try it
+
+With the samples loaded, open **Search** and ask:
+
+- How do I start a task that feels too big?
+- ازاي أصلح راديو قديم
+
+Then [add your own recordings](./add-recordings.mdx).
+
+## Check, stop, update, remove
+
+| Command | What it does |
+| --- | --- |
+| `kalam doctor` | Checks the settings, credentials, containers and protection |
+| `kalam setup` | Asks again, with your saved answers filled in |
+| `kalam stop` | Stops the containers and keeps everything |
+| `kalam start` | Starts them, at the version of the installed command |
+| `uv tool upgrade kalam && kalam start` | Updates the command, then the containers |
+| `kalam uninstall` | Removes the containers and keeps the library and settings |
+| `kalam uninstall --delete-data` | Lists the Docker volumes, files and folders it will delete, your `content` and `data` folders included, and deletes them after you type the name |
+
+Each installation marks its Docker volumes, and never uses or deletes those of another. With your own Postgres, uninstall never touches the database.
+
+## Without questions
+
+For scripts, pass the settings as environment variables:
+
+```bash
+CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=... kalam setup --yes --samples
+```
+
+Every name is on the [Configuration](./configuration.mdx) page. `--no-start` only saves the settings. `--no-verify` skips the calls to Cloudflare and the database.

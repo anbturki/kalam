@@ -1,0 +1,78 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.7-pg17@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
+        env:
+          POSTGRES_USER: kalam
+          POSTGRES_PASSWORD: kalam
+          POSTGRES_DB: kalam
+        ports: ["127.0.0.1:5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U kalam" --health-interval 3s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://kalam:kalam@127.0.0.1:5432/kalam
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --frozen
+      - run: uv run ruff check
+      - name: Generated settings files are current
+        run: |
+          uv run kalam settings --format env | diff .env.example -
+          uv run kalam settings --format markdown | diff site/content/generated/settings.md -
+      - run: uv run kalam migrate
+      - run: uv run pytest -q
+
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - folder: ui
+            check: bun run lint && bun run build
+          - folder: site
+            check: bun run typecheck && bun run build
+          - folder: edge-cf
+            check: bun run typecheck && bun test
+          - folder: workflows-cf
+            check: bun run typecheck && bun test && bun run build
+    defaults:
+      run:
+        working-directory: ${{ matrix.folder }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.2
+      - run: bun install --frozen-lockfile
+      - run: ${{ matrix.check }}
+
+  images:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build -t kalam-api .
+      - run: docker build -t kalam-ui ui
+      - run: docker run --rm kalam-api kalam settings

@@ -1,0 +1,19 @@
+from typing import Protocol
+
+from kalam.domain.models import CorpusScope, PhraseHits, Sense
+
+
+class Lexicon(Protocol):
+    def word_counts(self, words: list[str]) -> dict[str, int]: ...
+
+    def stem_known(self, words: list[str]) -> dict[str, bool]: ...
+
+    def phrase_hits(self, phrase: str, limit: int, scope: CorpusScope, sense: Sense) -> PhraseHits: ...
+
+    def latin_terms(
+        self, min_count: int, min_videos: int, scope: CorpusScope
+    ) -> list[tuple[str, int, int]]: ...
+
+    def chunk_texts(self, scope: CorpusScope) -> list[tuple[str, str, str]]: ...
+
+    def phrase_counts(self, phrases: list[str]) -> dict[str, int]: ...

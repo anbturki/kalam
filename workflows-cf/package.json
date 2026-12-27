@@ -1,0 +1,21 @@
+{
+  "name": "workflows-cf",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261021.1",
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "postgres": "^3.4.5"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tests",
+    "build": "bun build src/index.ts --outfile dist/worker.js --format esm --target browser --external 'node:*' --external 'cloudflare:*' --conditions workerd",
+    "test": "bun test"
+  }
+}

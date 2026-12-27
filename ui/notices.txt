@@ -1,0 +1,19 @@
+THIRD-PARTY NOTICES: kalam-ui image
+
+Kalam itself is under the MIT licence, in /app/LICENSE. This image also carries software by other
+people under their own licences:
+
+  Sabbura teleprompter   Apache-2.0. Its LICENSE and NOTICE are in /app/licenses/sabbura-teleprompter.
+  libvips, with sharp    LGPL-3.0-or-later. A separate library file you can replace. Source code:
+                         https://github.com/lovell/sharp-libvips, for the version in
+                         /app/node_modules/@img. Text: /usr/share/common-licenses/LGPL-3
+  Node.js                MIT and others, in /usr/local/LICENSE
+  Debian packages        /usr/share/doc/PACKAGE/copyright. Source code: https://sources.debian.org
+  Fonts                  Geist and Geist Mono, Copyright 2024 The Geist Project Authors
+                         (https://github.com/vercel/geist-font). Noto Sans Arabic, Copyright 2022 The
+                         Noto Project Authors (https://github.com/notofonts/arabic). Atkinson
+                         Hyperlegible, Copyright 2020 Braille Institute of America, Inc. All under the
+                         SIL Open Font License 1.1, in /app/licenses/OFL-1.1.txt
+
+The npm packages this app was built with follow. Some were only used to build it.
+
